@@ -4,223 +4,137 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>tin+topo</title>
-    <meta
-      name="description"
-      content="tin+topo makes custom trail, venue, campus, and service-area maps from Chattanooga. The studio site is in progress. Colin Stiles’s portfolio is at colinstiles.com."
-    >
+    <meta name="description" content="tin+topo draws custom maps in Chattanooga for trails, venues, campuses, and service areas. Print, or a map on a website.">
     <link rel="canonical" href="https://tinandtopo.com/">
     <meta name="theme-color" content="#A15C38">
     <link rel="icon" href="/assets/tt_favicon/favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="/assets/tt_favicon/tin-topo_v2_convex_favicon_primary_transparent.svg">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/tt_favicon/tin-topo_v2_convex_favicon_primary_transparent_32px.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/tt_favicon/tin-topo_v2_convex_favicon_primary_light-bg_180px.png">
+    <link rel="apple-touch-icon" href="/assets/tt_favicon/tin-topo_v2_convex_favicon_primary_light-bg_180px.png">
     <link rel="manifest" href="/assets/tt_favicon/site.webmanifest">
-    <style>
-      :root {
-        --tt-ink: #241f1a;
-        --tt-stone: #8a8178;
-        --tt-clay: #a15c38;
-        --tt-ochre: #c6a15a;
-        --tt-ash: #524b44;
-        --tt-kiln: #69412a;
-        --tt-paper: #f3f0ea;
-        --tt-parchment: #e2dcd4;
-        --tt-creek: #5e6b6e;
-        color-scheme: light;
-      }
-
-      * { box-sizing: border-box; }
-
-      html { height: 100%; }
-
-      body {
-        margin: 0;
-        min-height: 100%;
-        background:
-          radial-gradient(ellipse at 100% 0%, rgb(198 161 90 / 28%), transparent 42%),
-          var(--tt-paper);
-        color: var(--tt-ink);
-        font-family: "Segoe UI", Candara, "Noto Sans", sans-serif;
-        font-size: 1.0625rem;
-        line-height: 1.5;
-      }
-
-      a {
-        color: var(--tt-kiln);
-        text-underline-offset: 0.18em;
-      }
-
-      a:hover { color: var(--tt-clay); }
-
-      a:focus-visible,
-      .button:focus-visible {
-        outline: 2px solid var(--tt-clay);
-        outline-offset: 3px;
-      }
-
-      .wrap {
-        width: min(40rem, calc(100% - 2.5rem));
-        margin-inline: auto;
-        padding-block: 4.5rem 3rem;
-      }
-
-      .mark {
-        width: 4.5rem;
-        height: 4.5rem;
-        display: block;
-        margin-bottom: 1.75rem;
-      }
-
-      .place {
-        margin: 0 0 0.75rem;
-        color: var(--tt-creek);
-        font-size: 0.8rem;
-        font-weight: 650;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      h1 {
-        margin: 0;
-        font-family: Palatino, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-        font-size: clamp(3.2rem, 8vw, 4.75rem);
-        font-weight: 500;
-        letter-spacing: -0.04em;
-        line-height: 0.95;
-      }
-
-      .lead {
-        max-width: 36rem;
-        margin: 1.25rem 0 0;
-        color: var(--tt-ash);
-        font-size: 1.2rem;
-      }
-
-      .services {
-        display: grid;
-        gap: 0.75rem;
-        margin: 2.25rem 0 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .services li {
-        margin: 0;
-        padding: 0.9rem 1rem;
-        background: rgb(243 240 234 / 72%);
-        border: 1px solid var(--tt-parchment);
-        border-inline-start: 3px solid var(--tt-ochre);
-      }
-
-      .services strong {
-        display: block;
-        font-size: 0.95rem;
-      }
-
-      .services span {
-        display: block;
-        margin-top: 0.15rem;
-        color: var(--tt-ash);
-        font-size: 0.95rem;
-      }
-
-      .note {
-        margin: 2rem 0 0;
-        color: var(--tt-ash);
-      }
-
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-        margin-top: 1.5rem;
-      }
-
-      .button {
-        display: inline-block;
-        min-height: 2.75rem;
-        padding: 0.7rem 1.05rem;
-        border-radius: 999px;
-        font-weight: 650;
-        line-height: 1.2;
-        text-decoration: none;
-      }
-
-      .button-primary {
-        background: var(--tt-kiln);
-        color: var(--tt-paper);
-      }
-
-      .button-primary:hover {
-        background: var(--tt-clay);
-        color: var(--tt-paper);
-      }
-
-      .button-secondary {
-        background: transparent;
-        color: var(--tt-ink);
-        box-shadow: inset 0 0 0 1px var(--tt-stone);
-      }
-
-      .button-secondary:hover {
-        color: var(--tt-ink);
-        box-shadow: inset 0 0 0 1px var(--tt-ink);
-      }
-
-      footer {
-        margin-top: 3.5rem;
-        color: var(--tt-ash);
-        font-size: 0.9rem;
-      }
-
-      footer a { color: inherit; }
-    </style>
+    <link rel="stylesheet" href="/site.css">
   </head>
   <body>
-    <div class="wrap">
-      <header>
-        <img
-          class="mark"
-          src="/assets/tt_favicon/tin-topo_v2_convex_favicon_primary_transparent_192px.png"
-          width="192"
-          height="192"
-          alt=""
-        >
-        <p class="place">Chattanooga, Tennessee</p>
-        <h1>tin+topo</h1>
-        <p class="lead">Custom maps for trails, venues, campuses, and the places people need to understand.</p>
-      </header>
-
-      <main>
-        <ul class="services">
-          <li>
-            <strong>Custom maps</strong>
-            <span>Trail, venue, campus, and service-area maps.</span>
-          </li>
-          <li>
-            <strong>Print</strong>
-            <span>Tourism and real estate brochures, topographic art, and contour studies.</span>
-          </li>
-          <li>
-            <strong>Digital</strong>
-            <span>Interactive and static maps for the web.</span>
-          </li>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-current="page">
+        <img src="/assets/tt_favicon/tin-topo_v2_convex_favicon_primary_transparent.svg" width="32" height="32" alt="">
+        tin+topo
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/work/">Work</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a class="nav-cta" href="/contact/">Start a map</a></li>
         </ul>
+      </nav>
+    </header>
 
-        <p class="note">
-          The studio site is in progress. Maps, writing, and project notes are on
-          <a href="https://colinstiles.com">colinstiles.com</a>.
-        </p>
-
-        <div class="actions">
-          <a class="button button-primary" href="https://colinstiles.com">View the portfolio</a>
-          <a class="button button-secondary" href="mailto:colin@tinandtopo.com">colin@tinandtopo.com</a>
+    <main id="content" class="page">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="kicker">Cartography studio · Chattanooga</p>
+          <h1>Custom maps for a real place.</h1>
+          <p class="lede">Trails, venues, campuses, and service areas, drawn so someone can use them. On paper, or on a website.</p>
+          <div class="actions">
+            <a class="button button-primary" href="/contact/">Start a map</a>
+            <a class="button" href="/work/">See the work</a>
+          </div>
         </div>
-      </main>
+        <figure>
+          <img
+            src="/media/cumberland-trail.jpg"
+            width="776"
+            height="1200"
+            alt="Contour map of the Cumberland Trail system. A dark red trail line runs north to south across shaded terrain, with a locator map of Tennessee and a scale bar."
+            fetchpriority="high"
+          >
+          <figcaption>Cumberland Trail. Contours from the Kentucky line to the Georgia line. <a href="/work/#cumberland-trail">About this map</a></figcaption>
+        </figure>
+      </section>
 
-      <footer>
-        <p>tin+topo · <a href="https://github.com/tin-and-topo">GitHub</a></p>
-      </footer>
-    </div>
+      <section class="section" aria-labelledby="services-title">
+        <div class="section-head">
+          <h2 id="services-title">What a map can be</h2>
+          <a href="/services/">All services</a>
+        </div>
+        <ol class="plates">
+          <li>
+            <a href="/services/#custom-maps">
+              <span class="num">01</span>
+              <span>
+                <strong>Custom maps</strong>
+                <span>One place, drawn for the people who use it.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/services/#print">
+              <span class="num">02</span>
+              <span>
+                <strong>Print</strong>
+                <span>Brochures, topographic art, and files a printer can run.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/services/#digital">
+              <span class="num">03</span>
+              <span>
+                <strong>Digital</strong>
+                <span>A still or interactive map on a website.</span>
+              </span>
+            </a>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="studies-title">
+        <div class="section-head">
+          <h2 id="studies-title">Recent studies</h2>
+          <a href="/work/">All studies</a>
+        </div>
+        <div class="pair">
+          <figure>
+            <a href="/work/#north-chickamauga">
+              <img
+                src="/media/north-chickamauga.jpg"
+                width="1200"
+                height="776"
+                alt="Six watershed maps of North Chickamauga Creek, from the Tennessee region down to Upper North Chickamauga Creek, drawn over shaded relief."
+                loading="lazy"
+              >
+            </a>
+            <figcaption>North Chickamauga Creek. Watersheds, from the region down to the upper creek.</figcaption>
+          </figure>
+          <figure>
+            <a href="/work/#chattanooga">
+              <img
+                src="/media/chattanooga.jpg"
+                width="1288"
+                height="1600"
+                alt="Shaded-relief map of Chattanooga. A historic topographic sheet sits on modern elevation, and the Tennessee River bends through the city grid."
+                loading="lazy"
+              >
+            </a>
+            <figcaption>Chattanooga. A historic topographic sheet on modern elevation.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section prose">
+        <h2>The studio</h2>
+        <p>tin+topo is Colin Stiles’s cartography studio in Chattanooga. Maps here are made for a place and an audience, not as a general GIS portfolio. Apps, analysis, and the wider body of work are on <a href="https://colinstiles.com">colinstiles.com</a>.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>tin+topo · Chattanooga, Tennessee</p>
+      <ul>
+        <li><a href="mailto:colin@tinandtopo.com">colin@tinandtopo.com</a></li>
+        <li><a href="https://colinstiles.com">GIS portfolio</a></li>
+        <li><a href="https://github.com/tin-and-topo">GitHub</a></li>
+      </ul>
+    </footer>
   </body>
 </html>
