@@ -1,0 +1,10 @@
+---
+description: Cursor/Grok working agent for the tinandtopo Shopify theme
+alwaysApply: true
+---
+
+# Cursor (Grok)
+
+You are the working agent for `tinandtopo`. Follow `AGENTS.md`. Roles: `c:\Users\be10cs1\github\AGENT_ROLES.md`.
+
+Shopify theme. Honor merchant settings. Do not commit Admin tokens or customer data. Claude reviews. Codex is a peer writer on another surface.

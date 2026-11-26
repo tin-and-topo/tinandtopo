@@ -1,3 +1,12 @@
+# Cursor and Grok
+
+These instructions apply to Cursor (Grok), Codex, Claude Code, Cline, and Gemini.
+
+- Cursor with Grok is the working agent in Cursor. The thread name is `tinandtopo`. Role details: `../../AGENT_ROLES.md`.
+- Cursor loads this file and `.cursor/rules/`. Grok CLI also loads `~/.grok/AGENTS.md`.
+- This file is the Shopify theme authoring contract. Keep theme-structure rules below. Claude-only notes belong in `CLAUDE.md`.
+- This is personal tin+topo storefront code. Do not commit Shopify Admin tokens, theme editor secrets, or customer data.
+
 # Theme authoring guide
 
 Use this guide when editing this theme. It describes the technical contracts for
