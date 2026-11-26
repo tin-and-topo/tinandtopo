@@ -8,8 +8,8 @@
   --tt-paper: #f3f0ea;
   --tt-parchment: #e2dcd4;
   --tt-creek: #5e6b6e;
-  --font-serif: Palatino, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-sans: "Segoe UI", Candara, "Noto Sans", sans-serif;
+  --tt-font-display: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --tt-font-body: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --page: 72rem;
   color-scheme: light;
 }
@@ -22,7 +22,7 @@ body {
   margin: 0;
   background: var(--tt-paper);
   color: var(--tt-ink);
-  font-family: var(--font-sans);
+  font-family: var(--tt-font-body);
   font-size: 1.0625rem;
   line-height: 1.5;
 }
@@ -71,14 +71,15 @@ a:hover { color: var(--tt-clay); }
   gap: 0.6rem;
   min-height: 2.75rem;
   color: var(--tt-ink);
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  letter-spacing: -0.03em;
   line-height: 1;
   text-decoration: none;
 }
 
-.wordmark img { display: block; width: 2rem; height: 2rem; }
+.wordmark img { display: block; }
+
+.wordmark .mark { width: 2rem; height: 2rem; }
+
+.wordmark .name { width: 10.625rem; height: auto; }
 
 .wordmark:hover { color: var(--tt-ink); }
 
@@ -127,17 +128,17 @@ a.nav-cta[aria-current="page"] {
   margin: 0 0 0.75rem;
   color: var(--tt-ash);
   font-size: 0.75rem;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.03em; }
+h1, h2, h3 { font-family: var(--tt-font-display); font-weight: 600; letter-spacing: -0.02em; }
 
 h1 {
   margin: 0;
-  font-size: clamp(2.6rem, 6vw, 4.25rem);
-  line-height: 0.96;
+  font-size: clamp(2.5rem, 5.5vw, 3.75rem);
+  line-height: 1.05;
 }
 
 h2 {
@@ -168,7 +169,7 @@ h3 { margin: 0; font-size: 1.35rem; line-height: 1.2; }
   min-height: 2.75rem;
   padding: 0.65rem 1rem;
   color: var(--tt-ink);
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
   box-shadow: inset 0 0 0 1px var(--tt-stone);
@@ -225,7 +226,7 @@ figcaption {
   margin-bottom: 1.25rem;
 }
 
-.section-head a { font-weight: 650; }
+.section-head a { font-weight: 600; }
 
 .plates { margin: 0; padding: 0; list-style: none; }
 
@@ -244,9 +245,10 @@ figcaption {
 .plates a:hover strong { color: var(--tt-clay); }
 
 .plates .num {
-  color: var(--tt-clay);
-  font-family: var(--font-serif);
+  color: var(--tt-ink);
+  font-family: var(--tt-font-display);
   font-size: 1.25rem;
+  font-weight: 600;
 }
 
 .plates strong { display: block; }
@@ -305,9 +307,10 @@ figcaption {
 .steps li::before {
   counter-increment: step;
   content: counter(step, decimal-leading-zero);
-  color: var(--tt-clay);
-  font-family: var(--font-serif);
+  color: var(--tt-ink);
+  font-family: var(--tt-font-display);
   font-size: 1.25rem;
+  font-weight: 600;
 }
 
 .note {
