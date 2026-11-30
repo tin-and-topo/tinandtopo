@@ -74,18 +74,32 @@
           <p>Email <a href="mailto:colin@tinandtopo.com?subject=A%20map%20for%20tin%2Btopo">colin@tinandtopo.com</a> with a map title and the place.</p>
         </noscript>
         <script>
-          document.getElementById('map-request').addEventListener('submit', function (event) {
-            event.preventDefault();
+          function mapRequestDraft(form) {
+            var data = new FormData(form);
+            var title = String(data.get('Map title') || '').trim();
+            var place = String(data.get('Place') || '').trim();
+            form.querySelector('[name="Map title"]').setCustomValidity(title ? '' : 'Add a map title.');
+            form.querySelector('[name="Place"]').setCustomValidity(place ? '' : 'Add the place.');
+            if (!form.reportValidity()) return '';
             var lines = [];
-            var data = new FormData(event.currentTarget);
             data.forEach(function (value, name) {
               var text = String(value).trim();
               if (text) lines.push(name + ': ' + text);
             });
-            window.location.href = 'mailto:colin@tinandtopo.com?subject='
+            return 'mailto:colin@tinandtopo.com?subject='
               + encodeURIComponent('A map for tin+topo')
               + '&body='
               + encodeURIComponent(lines.join('\n'));
+          }
+
+          document.getElementById('map-request').addEventListener('input', function (event) {
+            if (event.target && event.target.setCustomValidity) event.target.setCustomValidity('');
+          });
+
+          document.getElementById('map-request').addEventListener('submit', function (event) {
+            event.preventDefault();
+            var href = mapRequestDraft(event.currentTarget);
+            if (href) window.location.href = href;
           });
         </script>
       </section>
