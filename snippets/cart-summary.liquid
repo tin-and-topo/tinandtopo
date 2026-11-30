@@ -8,6 +8,20 @@
 {% render 'text-component-shimmer-styles' %}
 {% render 'cart-typography-styles' %}
 
+{% liquid
+  assign map_checkout_blocked = false
+  for item in cart.items
+    if item.product.template_suffix == 'map'
+      assign map_title = item.properties['Map title']
+      assign map_place = item.properties['Place']
+      if map_title == blank or map_place == blank
+        assign map_checkout_blocked = true
+        break
+      endif
+    endif
+  endfor
+%}
+
 <div class="cart-totals">
   {% # We need to keep this node in place to allow morphing to work properly # %}
   <div class="cart-totals__original-container cart-primary-typography">
@@ -253,12 +267,17 @@
 </div>
 
 <div class="cart__ctas">
+  {% if map_checkout_blocked %}
+    <p class="cart-map-required" role="status">
+      {{ 'content.cart_map_details_required' | t }}
+    </p>
+  {% endif %}
   <button
     type="submit"
     id="checkout"
     class="cart__checkout-button button"
     name="checkout"
-    {% if cart == empty %}
+    {% if cart == empty or map_checkout_blocked %}
       disabled
     {% endif %}
     form="cart-form"
@@ -268,7 +287,7 @@
     </span>
   </button>
 
-  {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons %}
+  {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons and map_checkout_blocked == false %}
     <div
       class="
         additional-checkout-buttons
@@ -281,6 +300,11 @@
 </div>
 
 {% stylesheet %}
+  .cart-map-required {
+    margin: 0;
+    color: var(--color-foreground);
+  }
+
   .cart-actions {
     display: flex;
     flex-direction: column;
