@@ -54,6 +54,13 @@
     assign render_add = false
     assign render_choose = true
   endif
+
+  # Map products need Map title and Place. A direct card add posts no line item properties.
+  if product.template_suffix == 'map'
+    assign initial_button = 'choose'
+    assign render_add = false
+    assign render_choose = false
+  endif
 %}
 
 {% render 'fly-to-cart-styles' %}
@@ -87,7 +94,20 @@
   data-uses-selling-plans="{{ uses_selling_plans }}"
   data-renders-both-buttons="{% if render_add and render_choose %}true{% endif %}"
 >
-  {% if render_add %}
+  {% if product.template_suffix == 'map' %}
+    <a
+      class="button quick-add__button quick-add__button--choose add-to-cart-button"
+      href="{{ product.url }}"
+    >
+      <span
+        aria-hidden="true"
+        class="svg-wrapper add-to-cart-icon"
+      >
+        {{- 'icon-add-to-cart.svg' | inline_asset_content -}}
+      </span>
+      {{- choose_options_text -}}
+    </a>
+  {% elsif render_add %}
     <product-form-component
       data-section-id="{{ section_id }}"
       data-product-id="{{ product.id }}"
