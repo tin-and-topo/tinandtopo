@@ -175,6 +175,7 @@
     "cart_subtotal": "الإجمالي الفرعي",
     "cart_total": "إجمالي سلة التسوق",
     "checkout": "إتمام الدفع",
+    "cart_map_details_required": "أزل الخريطة غير المكتملة وأضفها مرة أخرى مع عنوان ومكان.",
     "collection_placeholder": "عنوان المجموعة",
     "discount_code": "كود الخصم",
     "shipping_discount_error": "يتم عرض خصومات الشحن عند إتمام الدفع بعد إضافة عنوان",
@@ -302,6 +303,7 @@
     "recipient_form_fields_hidden": "حقول نموذج المستلم مخفية الآن",
     "recipient_form_error": "حدث خطأ أثناء إرسال النموذج",
     "product_custom_property_character_count": "تم استخدام {{ used_chars }}/{{ max_chars }} من الأحرف",
+    "product_custom_property_text_required": "أدخل نصًا، وليس مسافات فقط.",
     "inventory_low_stock_show_count": {
       "one": "بقي {{ count }}",
       "other": "بقي {{ count }}",

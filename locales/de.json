@@ -154,6 +154,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Steuern, Rabatte und <a href=\"{{ link }}\">Versand</a> werden beim Checkout berechnet.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Steuern, Rabatte und Versand werden beim Checkout berechnet.",
     "checkout": "Auschecken",
+    "cart_map_details_required": "Entferne die unvollständige Karte und füge sie mit einem Titel und einem Ort erneut hinzu.",
     "cart_title": "Warenkorb",
     "price": "Preis",
     "price_regular": "Normaler Preis",
@@ -254,6 +255,7 @@
     "recipient_form_fields_hidden": "Empfängerformularfelder sind jetzt ausgeblendet.",
     "recipient_form_error": "Beim Absenden des Formulars ist ein Fehler aufgetreten.",
     "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} Zeichen verwendet",
+    "product_custom_property_text_required": "Gib Text ein, nicht nur Leerzeichen.",
     "terms_and_policies": "Geschäftsbedingungen und Richtlinien",
     "pagination": {
       "nav_label": "Seitennummerierung",

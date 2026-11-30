@@ -152,6 +152,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Tributos, descontos e <a href=\"{{ link }}\">frete</a> calculados no checkout.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Tributos, descontos e frete calculados no checkout.",
     "checkout": "Finalizar a compra",
+    "cart_map_details_required": "Remova o mapa incompleto e adicione-o novamente com um título e um lugar.",
     "cart_title": "Cart",
     "product_image": "Imagem do produto",
     "product_information": "Informações do produto",
@@ -259,6 +260,7 @@
     "recipient_form_fields_hidden": "Os campos do formulário do destinatário agora estão ocultos",
     "recipient_form_error": "Houve um erro com o envio do formulário",
     "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} caracteres usados",
+    "product_custom_property_text_required": "Digite texto, não apenas espaços.",
     "terms_and_policies": "Termos e políticas",
     "pagination": {
       "nav_label": "Paginação",

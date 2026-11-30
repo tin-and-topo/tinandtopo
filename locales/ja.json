@@ -154,6 +154,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "税、ディスカウント、および<a href=\"{{ link }}\">配送料</a>はチェックアウト時に計算されます。",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "税、ディスカウント、および配送料はチェックアウト時に計算されます。",
     "checkout": "チェックアウト",
+    "cart_map_details_required": "未完成の地図を削除し、タイトルと場所を入れてからもう一度追加してください。",
     "cart_title": "カート",
     "price": "価格",
     "price_regular": "通常価格",
@@ -254,6 +255,7 @@
     "recipient_form_fields_hidden": "受信者フォームフィールドが非表示になりました",
     "recipient_form_error": "フォームの送信の際にエラーが発生しました",
     "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }}文字使用",
+    "product_custom_property_text_required": "空白だけではない文字を入力してください。",
     "terms_and_policies": "利用規約",
     "pagination": {
       "nav_label": "ページネーション",

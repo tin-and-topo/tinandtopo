@@ -154,6 +154,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Pajak, diskon, dan <a href=\"{{ link }}\">biaya pengiriman</a> dihitung saat checkout.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Pajak, diskon, dan biaya pengiriman dihitung saat checkout.",
     "checkout": "Check out",
+    "cart_map_details_required": "Hapus peta yang belum lengkap, lalu tambahkan lagi dengan judul dan tempat.",
     "cart_title": "Keranjang",
     "price": "Harga",
     "price_regular": "Harga reguler",
@@ -254,6 +255,7 @@
     "recipient_form_fields_hidden": "Kolom formulir penerima sekarang disembunyikan",
     "recipient_form_error": "Terjadi kesalahan saat pengiriman formulir",
     "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} karakter digunakan",
+    "product_custom_property_text_required": "Masukkan teks, bukan hanya spasi.",
     "terms_and_policies": "Ketentuan dan Kebijakan",
     "pagination": {
       "nav_label": "Paginasi",

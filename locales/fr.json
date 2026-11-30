@@ -155,6 +155,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Taxes, réductions et <a href=\"{{ link }}\">frais d’expédition</a> calculés à l’étape du paiement.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Taxes, réductions et frais d’expédition calculés à l’étape du paiement.",
     "checkout": "Payer",
+    "cart_map_details_required": "Retirez la carte incomplète et ajoutez-la de nouveau avec un titre et un lieu.",
     "cart_title": "Panier",
     "price": "Prix",
     "price_regular": "Prix régulier",
@@ -259,6 +260,7 @@
     "recipient_form_fields_hidden": "Les champs du formulaire de destinataire sont désormais masqués",
     "recipient_form_error": "La soumission du formulaire présentait une erreur",
     "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} caractères utilisés",
+    "product_custom_property_text_required": "Saisissez du texte, pas seulement des espaces.",
     "terms_and_policies": "Conditions générales et politiques",
     "pagination": {
       "nav_label": "Pagination",

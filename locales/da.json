@@ -150,6 +150,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Skatter, rabatter og <a href=\"{{ link }}\">levering</a> beregnes ved betaling.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Skatter, rabatter og levering beregnes ved betaling.",
     "checkout": "Gå til betaling",
+    "cart_map_details_required": "Fjern det ufuldstændige kort, og tilføj det igen med en titel og et sted.",
     "cart_title": "Indkøbskurv",
     "product_image": "Produktbillede",
     "product_information": "Produktoplysninger",
@@ -254,6 +255,7 @@
     "recipient_form_fields_hidden": "Modtagerformularfelterne er nu skjulte",
     "recipient_form_error": "Der opstod en fejl ved indsendelsen af formularen",
     "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} tegn brugt",
+    "product_custom_property_text_required": "Indtast tekst, ikke kun mellemrum.",
     "terms_and_policies": "Vilkår og politikker",
     "pagination": {
       "nav_label": "Sideinddeling",

@@ -154,6 +154,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "결제 시 세금, 할인 및 <a href=\"{{ link }}\">배송료</a>가 계산됩니다.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "결제 시 세금, 할인 및 배송료가 계산됩니다.",
     "checkout": "결제",
+    "cart_map_details_required": "완성되지 않은 지도를 제거하고 제목과 장소를 넣어 다시 추가하세요.",
     "cart_title": "카트",
     "price": "가격",
     "price_regular": "정가",
@@ -254,6 +255,7 @@
     "recipient_form_fields_hidden": "이제 수취인 양식 필드가 숨겨집니다.",
     "recipient_form_error": "양식 제출과 관련하여 오류가 발생했습니다.",
     "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }}자 입력함",
+    "product_custom_property_text_required": "공백만이 아닌 텍스트를 입력하세요.",
     "terms_and_policies": "약관 및 정책",
     "pagination": {
       "nav_label": "페이지 매김",

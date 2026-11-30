@@ -163,6 +163,7 @@
     "price_compare_at": "Porovnať podľa ceny",
     "price_sale": "Cena po zľave",
     "checkout": "Platba",
+    "cart_map_details_required": "Odstráňte neúplnú mapu a pridajte ju znova s názvom a miestom.",
     "duties_and_taxes_included": "Vrátane ciel a daní.",
     "duties_included": "Vrátane ciel.",
     "shipping_policy_html": "<a href=\"{{ link }}\">Doprava</a> sa vypočíta v pokladni.",
@@ -264,6 +265,7 @@
     "recipient_form_fields_hidden": "Polia formulára príjemcu sú teraz skryté",
     "recipient_form_error": "There was an error with the form submission",
     "product_custom_property_character_count": "Počet použitých znakov: {{ used_chars }} z {{ max_chars }}",
+    "product_custom_property_text_required": "Zadajte text, nie len medzery.",
     "terms_and_policies": "Pravidlá a podmienky",
     "pagination": {
       "nav_label": "Stránkovanie",

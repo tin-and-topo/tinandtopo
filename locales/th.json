@@ -154,6 +154,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "ระบบจะคำนวณภาษี ส่วนลด และ<a href=\"{{ link }}\">ค่าจัดส่ง</a>ในขั้นตอนการชำระเงิน",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "ระบบจะคำนวณภาษี ส่วนลด และค่าจัดส่งในขั้นตอนการชำระเงิน",
     "checkout": "ชำระเงิน",
+    "cart_map_details_required": "นำแผนที่ที่ไม่สมบูรณ์ออก แล้วเพิ่มอีกครั้งพร้อมชื่อและสถานที่",
     "cart_title": "ตะกร้าสินค้า",
     "price": "ราคา",
     "price_regular": "ราคาปกติ",
@@ -254,6 +255,7 @@
     "recipient_form_fields_hidden": "ซ่อนช่องข้อมูลผู้รับในแบบฟอร์มแล้ว",
     "recipient_form_error": "เกิดข้อผิดพลาดในการส่งแบบฟอร์ม",
     "product_custom_property_character_count": "ใช้ไปแล้ว {{ used_chars }}/{{ max_chars }} อักขระ",
+    "product_custom_property_text_required": "ป้อนข้อความ ไม่ใช่เฉพาะช่องว่าง",
     "terms_and_policies": "ข้อกำหนดและนโยบาย",
     "pagination": {
       "nav_label": "การแบ่งหน้า",

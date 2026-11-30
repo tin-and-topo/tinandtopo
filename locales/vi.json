@@ -154,6 +154,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Thuế, ưu đãi giảm giá và <a href=\"{{ link }}\">phí vận chuyển</a> được tính khi thanh toán.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Thuế, ưu đãi giảm giá và phí vận chuyển được tính khi thanh toán.",
     "checkout": "Thanh toán",
+    "cart_map_details_required": "Xóa bản đồ chưa đủ thông tin và thêm lại với tiêu đề và địa điểm.",
     "cart_title": "Giỏ hàng",
     "price": "Giá",
     "price_regular": "Giá thông thường",
@@ -254,6 +255,7 @@
     "recipient_form_fields_hidden": "Các trường biểu mẫu cho người nhận hiện đã được ẩn",
     "recipient_form_error": "Đã xảy ra lỗi khi gửi biểu mẫu",
     "product_custom_property_character_count": "Đã sử dụng {{ used_chars }}/{{ max_chars }} ký tự",
+    "product_custom_property_text_required": "Nhập văn bản, không chỉ khoảng trắng.",
     "terms_and_policies": "Điều khoản và chính sách",
     "pagination": {
       "nav_label": "Phân trang",

@@ -154,6 +154,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Данъците, отстъпките и <a href=\"{{ link }}\">доставката</a> се изчисляват при плащане.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Данъците, отстъпките и доставката се изчисляват при плащане.",
     "checkout": "Преминаване към плащане",
+    "cart_map_details_required": "Премахнете непълната карта и я добавете отново със заглавие и място.",
     "cart_title": "Количка",
     "price": "Цена",
     "price_regular": "Обичайна цена",
@@ -254,6 +255,7 @@
     "recipient_form_fields_hidden": "Полетата във формуляра за получателя вече са скрити",
     "recipient_form_error": "Възникна грешка при подаването на формуляра",
     "product_custom_property_character_count": "Използвани знаци: {{ used_chars }}/{{ max_chars }}",
+    "product_custom_property_text_required": "Въведете текст, а не само интервали.",
     "terms_and_policies": "Правила и условия",
     "pagination": {
       "nav_label": "Страниране",

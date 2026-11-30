@@ -154,6 +154,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Verot, alennukset ja <a href=\"{{ link }}\">toimituskulut</a> lasketaan kassalla.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Verot, alennukset ja toimituskulut lasketaan kassalla.",
     "checkout": "Maksa kassalla",
+    "cart_map_details_required": "Poista keskeneräinen kartta ja lisää se uudelleen otsikolla ja paikalla.",
     "cart_title": "Ostoskori",
     "price": "Hinta",
     "price_regular": "Normaalihinta",
@@ -254,6 +255,7 @@
     "recipient_form_fields_hidden": "Vastaanottajalomakekentät ovat nyt piilotettuja",
     "recipient_form_error": "Lomakkeen lähettämisessä tapahtui virhe",
     "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} merkkiä käytetty",
+    "product_custom_property_text_required": "Kirjoita tekstiä, ei pelkkiä välilyöntejä.",
     "terms_and_policies": "Ehdot ja käytännöt",
     "item_count_cutoff": "Yli {{ count }} tuotetta",
     "pagination": {

@@ -154,6 +154,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Οι φόροι, οι εκπτώσεις και τα έξοδα <a href=\"{{ link }}\">αποστολής</a> υπολογίζονται κατά την ολοκλήρωση της αγοράς.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Οι φόροι, οι εκπτώσεις και τα έξοδα αποστολής υπολογίζονται κατά την ολοκλήρωση της αγοράς.",
     "checkout": "Ολοκλήρωση αγοράς",
+    "cart_map_details_required": "Αφαιρέστε τον ελλιπή χάρτη και προσθέστε τον ξανά με τίτλο και τοποθεσία.",
     "cart_title": "Καλάθι",
     "price": "Τιμή",
     "price_regular": "Κανονική τιμή",
@@ -254,6 +255,7 @@
     "recipient_form_fields_hidden": "Τα πεδία της φόρμας παραλήπτη δεν είναι πλέον ορατά",
     "recipient_form_error": "Προέκυψε σφάλμα κατά την υποβολή της φόρμας",
     "product_custom_property_character_count": "Χρησιμοποιήθηκαν {{ used_chars }}/{{ max_chars }} χαρακτήρες",
+    "product_custom_property_text_required": "Εισαγάγετε κείμενο, όχι μόνο κενά.",
     "terms_and_policies": "Όροι και πολιτικές",
     "pagination": {
       "nav_label": "Σελιδοποίηση",

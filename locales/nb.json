@@ -154,6 +154,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Avgifter, rabatter og <a href=\"{{ link }}\">frakt</a> beregnes i kassen.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Avgifter, rabatter og frakt beregnes i kassen.",
     "checkout": "Betaling",
+    "cart_map_details_required": "Fjern det ufullstendige kartet og legg det til på nytt med en tittel og et sted.",
     "cart_title": "Handlekurv",
     "price": "Pris",
     "price_regular": "Vanlig pris",
@@ -254,6 +255,7 @@
     "recipient_form_fields_hidden": "Feltene i mottakerskjemaet er nå skjult",
     "recipient_form_error": "Det oppsto en feil ved innsendingen av skjemaet",
     "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} tegn er brukt",
+    "product_custom_property_text_required": "Skriv inn tekst, ikke bare mellomrom.",
     "terms_and_policies": "Vilkår og betingelser",
     "pagination": {
       "nav_label": "Sideinndeling",

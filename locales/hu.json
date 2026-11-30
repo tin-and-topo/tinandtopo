@@ -159,6 +159,7 @@
     "price_compare_at": "Összehasonlítás ár alapján",
     "price_sale": "Akciós ár",
     "checkout": "Fizetés",
+    "cart_map_details_required": "Távolítsd el a hiányos térképet, és add hozzá újra címmel és hellyel.",
     "duties_and_taxes_included": "Tartalmazza a vámokat és az adókat.",
     "duties_included": "Tartalmazza a vámokat.",
     "shipping_policy_html": "A fizetéskor kiszámított <a href=\"{{ link }}\">szállítási költség</a>.",
@@ -254,6 +255,7 @@
     "recipient_form_fields_hidden": "A kedvezményezettre vonatkozó űrlapmezők most el vannak rejtve",
     "recipient_form_error": "Hiba történt az űrlap beküldése során",
     "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} karakter felhasználva",
+    "product_custom_property_text_required": "Írj be szöveget, ne csak szóközöket.",
     "terms_and_policies": "Feltételek és szabályzatok",
     "pagination": {
       "nav_label": "Tördelés",

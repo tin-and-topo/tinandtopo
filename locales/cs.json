@@ -158,6 +158,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Daně, slevy a <a href=\"{{ link }}\">cena dopravy</a> se vypočítají na pokladně.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Daně, slevy a cena dopravy se vypočítají na pokladně.",
     "checkout": "Zaplatit",
+    "cart_map_details_required": "Odeberte neúplnou mapu a přidejte ji znovu s názvem a místem.",
     "cart_title": "Košík",
     "price": "Cena",
     "price_regular": "Běžná cena",
@@ -264,6 +265,7 @@
     "recipient_form_fields_hidden": "Pole formuláře příjemce jsou nyní skrytá",
     "recipient_form_error": "Vyskytla se chyba při odesílání formuláře",
     "product_custom_property_character_count": "Použito {{ used_chars }}/{{ max_chars }} znaků",
+    "product_custom_property_text_required": "Zadejte text, ne pouze mezery.",
     "terms_and_policies": "Podmínky a zásady",
     "pagination": {
       "nav_label": "Stránkování",

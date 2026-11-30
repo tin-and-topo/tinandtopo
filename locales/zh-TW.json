@@ -150,6 +150,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "結帳時計算稅額、折扣和<a href=\"{{ link }}\">運費</a>。",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "結帳時計算稅額、折扣和運費。",
     "checkout": "結帳",
+    "cart_map_details_required": "請移除資訊不完整的地圖，並在填寫標題和地點後重新加入。",
     "cart_title": "購物車",
     "product_image": "產品圖片",
     "product_information": "產品資訊",
@@ -254,6 +255,7 @@
     "recipient_form_fields_hidden": "收件人表單欄位現已隱藏",
     "recipient_form_error": "提交表單時發生錯誤",
     "product_custom_property_character_count": "已使用 {{ used_chars }} 個字元/上限 {{ max_chars }} 個字元",
+    "product_custom_property_text_required": "請輸入文字，不能只有空格。",
     "terms_and_policies": "條款及政策",
     "pagination": {
       "nav_label": "分頁",
