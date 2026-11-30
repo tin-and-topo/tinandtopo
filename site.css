@@ -169,11 +169,46 @@ h3 { margin: 0; font-size: 1.35rem; line-height: 1.2; }
   min-height: 2.75rem;
   padding: 0.65rem 1rem;
   color: var(--tt-ink);
+  font: inherit;
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
   box-shadow: inset 0 0 0 1px var(--tt-stone);
 }
+
+.order-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.order-form label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--tt-ink);
+  font-weight: 600;
+}
+
+.order-form .hint {
+  color: var(--tt-ash);
+  font-weight: 400;
+}
+
+.order-form input,
+.order-form textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  color: var(--tt-ink);
+  font: inherit;
+  background: var(--tt-paper);
+  border: 1px solid var(--tt-stone);
+}
+
+.order-form textarea { min-height: 6.5rem; resize: vertical; }
 
 .button:hover {
   color: var(--tt-ink);

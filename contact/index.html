@@ -46,7 +46,30 @@
           <li>Print, a screen, or both.</li>
           <li>The date you need it.</li>
         </ul>
-        <p class="actions"><a class="button button-primary" href="mailto:colin@tinandtopo.com?subject=A%20map%20for%20tin%2Btopo">Email colin@tinandtopo.com</a></p>
+        <form class="order-form" action="mailto:colin@tinandtopo.com?subject=A%20map%20for%20tin%2Btopo" method="post" enctype="text/plain">
+          <p>Payment happens after we confirm the map, not on this page. Sending opens your email app. This is a request, not a purchase.</p>
+          <label>
+            Name
+            <input name="Name" type="text" autocomplete="name" required>
+          </label>
+          <label>
+            Email
+            <input name="Email" type="email" autocomplete="email" required>
+          </label>
+          <label>
+            Map title
+            <input name="Map title" type="text" required>
+          </label>
+          <label>
+            Place
+            <textarea name="Place" required></textarea>
+          </label>
+          <label>
+            Notes <span class="hint">(optional)</span>
+            <textarea name="Notes"></textarea>
+          </label>
+          <button class="button button-primary" type="submit">Email the request</button>
+        </form>
       </section>
     </main>
 
