@@ -46,7 +46,65 @@
           <li>Print, a screen, or both.</li>
           <li>The date you need it.</li>
         </ul>
-        <p class="actions"><a class="button button-primary" href="mailto:colin@tinandtopo.com?subject=A%20map%20for%20tin%2Btopo">Email colin@tinandtopo.com</a></p>
+        <form class="order-form" id="map-request" method="post" action="/contact/#map-request">
+          <p>Payment happens after we confirm the map, not on this page. Sending opens a draft in your email app with these fields filled in. This is a request, not a purchase.</p>
+          <label>
+            <span>Name</span>
+            <input name="Name" type="text" autocomplete="name" required>
+          </label>
+          <label>
+            <span>Email</span>
+            <input name="Email" type="email" autocomplete="email" required>
+          </label>
+          <label>
+            <span>Map title</span>
+            <input name="Map title" type="text" required>
+          </label>
+          <label>
+            <span>Place</span>
+            <textarea name="Place" required></textarea>
+          </label>
+          <label>
+            <span>Notes <span class="hint">(optional)</span></span>
+            <textarea name="Notes"></textarea>
+          </label>
+          <button class="button button-primary" type="submit" disabled>Email the request</button>
+        </form>
+        <noscript>
+          <p>Email <a href="mailto:colin@tinandtopo.com?subject=A%20map%20for%20tin%2Btopo">colin@tinandtopo.com</a> with a map title and the place.</p>
+        </noscript>
+        <script>
+          function mapRequestDraft(form) {
+            var data = new FormData(form);
+            var title = String(data.get('Map title') || '').trim();
+            var place = String(data.get('Place') || '').trim();
+            form.querySelector('[name="Map title"]').setCustomValidity(title ? '' : 'Add a map title.');
+            form.querySelector('[name="Place"]').setCustomValidity(place ? '' : 'Add the place.');
+            if (!form.reportValidity()) return '';
+            var lines = [];
+            data.forEach(function (value, name) {
+              var text = String(value).trim();
+              if (text) lines.push(name + ': ' + text);
+            });
+            return 'mailto:colin@tinandtopo.com?subject='
+              + encodeURIComponent('A map for tin+topo')
+              + '&body='
+              + encodeURIComponent(lines.join('\r\n'));
+          }
+
+          var mapRequest = document.getElementById('map-request');
+          mapRequest.querySelector('button').disabled = false;
+
+          mapRequest.addEventListener('input', function (event) {
+            if (event.target && event.target.setCustomValidity) event.target.setCustomValidity('');
+          });
+
+          mapRequest.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var href = mapRequestDraft(event.currentTarget);
+            if (href) window.location.href = href;
+          });
+        </script>
       </section>
     </main>
 
