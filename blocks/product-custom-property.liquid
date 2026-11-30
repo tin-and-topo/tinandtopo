@@ -75,6 +75,7 @@
           maxlength="{{ block_settings.max_length }}"
           {% if block_settings.required %}
             required aria-required="true"
+            data-required-message="{{ 'content.product_custom_property_text_required' | t | escape }}"
           {% endif %}
           rows="3"
         ></textarea>
@@ -106,6 +107,7 @@
           maxlength="{{ block_settings.max_length }}"
           {% if block_settings.required %}
             required aria-required="true"
+            data-required-message="{{ 'content.product_custom_property_text_required' | t | escape }}"
           {% endif %}
         >
         {{ character_count_label }}
