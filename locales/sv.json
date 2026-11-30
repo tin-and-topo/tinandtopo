@@ -154,6 +154,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Skatter, rabatter och <a href=\"{{ link }}\">fraktkostnad</a> beräknas i kassan.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Skatter, rabatter och fraktkostnad beräknas i kassan.",
     "checkout": "Betala",
+    "cart_map_details_required": "Ta bort den ofullständiga kartan och lägg till den igen med en titel och en plats.",
     "cart_title": "Varukorg",
     "price": "Pris",
     "price_regular": "Ordinarie pris",
@@ -254,6 +255,7 @@
     "recipient_form_fields_hidden": "Formulärfälten för mottagare är nu dolda",
     "recipient_form_error": "Ett fel uppstod när formuläret skulle skickas in",
     "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} tecken har använts",
+    "product_custom_property_text_required": "Ange text, inte bara mellanslag.",
     "terms_and_policies": "Villkor och policyer",
     "pagination": {
       "nav_label": "Paginering",

@@ -154,6 +154,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Ödeme sayfasında hesaplanan vergiler, indirimler ve <a href=\"{{ link }}\">kargo</a>.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Ödeme sayfasında hesaplanan vergiler, indirimler ve kargo.",
     "checkout": "Ödeme",
+    "cart_map_details_required": "Eksik haritayı kaldırın ve bir başlık ile yer ekleyerek yeniden ekleyin.",
     "cart_title": "Sepet",
     "price": "Fiyat",
     "price_regular": "Normal fiyat",
@@ -254,6 +255,7 @@
     "recipient_form_fields_hidden": "Alıcı form alanları artık gizli",
     "recipient_form_error": "Form gönderimi ile ilgili bir hata oluştu",
     "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} karakter kullanıldı",
+    "product_custom_property_text_required": "Yalnızca boşluk değil, metin girin.",
     "terms_and_policies": "Şartlar ve Politikalar",
     "pagination": {
       "nav_label": "Sayfalara ayırma",

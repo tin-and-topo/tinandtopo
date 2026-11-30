@@ -158,6 +158,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Mokesčiai, nuolaidos ir <a href=\"{{ link }}\">siuntimo išlaidos</a> apskaičiuojamos atsiskaitant.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Mokesčiai, nuolaidos ir siuntimo išlaidos apskaičiuojamos atsiskaitant.",
     "checkout": "Atsiskaityti",
+    "cart_map_details_required": "Pašalinkite nebaigtą žemėlapį ir pridėkite jį dar kartą su pavadinimu ir vieta.",
     "cart_title": "Krepšelis",
     "price": "Kaina",
     "price_regular": "Įprasta kaina",
@@ -264,6 +265,7 @@
     "recipient_form_fields_hidden": "Dabar gavėjo formos laukai yra paslėpti",
     "recipient_form_error": "Įvyko su formos pateikimu susijusi klaida",
     "product_custom_property_character_count": "Panaudota {{ used_chars }}/{{ max_chars }} simbolių",
+    "product_custom_property_text_required": "Įveskite tekstą, ne tik tarpus.",
     "terms_and_policies": "Sąlygos ir politika",
     "pagination": {
       "nav_label": "Skirstymas puslapiais",

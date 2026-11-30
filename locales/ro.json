@@ -156,6 +156,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Taxele, reducerile și <a href=\"{{ link }}\">transportul</a> sunt calculate la finalizarea comenzii.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Taxele, reducerile și transportul sunt calculate la finalizarea comenzii.",
     "checkout": "Finalizează comanda",
+    "cart_map_details_required": "Elimină harta incompletă și adaug-o din nou cu un titlu și un loc.",
     "cart_title": "Coș",
     "price": "Preț",
     "price_regular": "Preț obișnuit",
@@ -259,6 +260,7 @@
     "recipient_form_fields_hidden": "Câmpurile formularului pentru destinatar sunt acum ascunse",
     "recipient_form_error": "A apărut o eroare la trimiterea formularului",
     "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} caractere folosite",
+    "product_custom_property_text_required": "Introdu text, nu doar spații.",
     "terms_and_policies": "Termeni și politici",
     "pagination": {
       "nav_label": "Paginare",

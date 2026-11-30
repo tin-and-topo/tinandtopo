@@ -169,6 +169,7 @@
     "cart_subtotal": "סכום ביניים",
     "cart_total": "סך הכול לסל",
     "checkout": "לסיים תשלום",
+    "cart_map_details_required": "הסירו את המפה החסרה והוסיפו אותה שוב עם כותרת ומקום.",
     "collection_placeholder": "כותרת אוסף",
     "discount_code": "קוד הנחה",
     "shipping_discount_error": "הנחות על משלוח יוצגו בשלב התשלום לאחר הוספת כתובת",
@@ -296,6 +297,7 @@
     "recipient_form_fields_hidden": "שדות טופס הנמען מוסתרים עכשיו",
     "recipient_form_error": "אירעה שגיאה בשליחת הטופס",
     "product_custom_property_character_count": "נעשה שימוש ב-{{ used_chars }}/{{ max_chars }} תווים",
+    "product_custom_property_text_required": "הזינו טקסט, לא רק רווחים.",
     "inventory_low_stock_show_count": {
       "one": "נותר {{ count }}",
       "other": "נותרו {{ count }}",

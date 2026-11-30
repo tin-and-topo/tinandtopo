@@ -163,6 +163,7 @@
     "cart_subtotal": "سب ٹوٹل",
     "cart_total": "کارٹ کا ٹوٹل",
     "checkout": "چیک آؤٹ کریں",
+    "cart_map_details_required": "نامکمل نقشہ ہٹائیں اور عنوان اور جگہ کے ساتھ دوبارہ شامل کریں۔",
     "collection_placeholder": "کلیکشن کا عنوان",
     "discount_code": "ڈسکاؤنٹ کوڈ",
     "shipping_discount_error": "ایڈریس شامل کرنے کے بعد چیک آؤٹ پر شپنگ ڈسکاؤنٹ دکھائے جاتے ہیں",
@@ -290,6 +291,7 @@
     "recipient_form_fields_hidden": "وصول کنندہ کے فارم کے فیلڈز اب پوشیدہ ہیں",
     "recipient_form_error": "فارم جمع کرانے میں خرابی پیش آ گئی",
     "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} کریکٹرز استعمال ہو گئے",
+    "product_custom_property_text_required": "صرف خالی جگہیں نہیں، متن درج کریں۔",
     "inventory_low_stock_show_count": {
       "one": "{{ count }} باقی ہے",
       "other": "{{ count }} باقی ہیں"

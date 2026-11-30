@@ -156,6 +156,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Imposte, sconti e <a href=\"{{ link }}\">spedizione</a> calcolati al check-out.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Imposte, sconti e spedizione calcolati al check-out.",
     "checkout": "Check-out",
+    "cart_map_details_required": "Rimuovi la mappa incompleta e aggiungila di nuovo con un titolo e un luogo.",
     "cart_title": "Carrello",
     "price": "Prezzo",
     "price_regular": "Prezzo di listino",
@@ -259,6 +260,7 @@
     "recipient_form_fields_hidden": "I campi del modulo destinatario sono ora nascosti",
     "recipient_form_error": "Si è verificato un errore durante l'invio del modulo",
     "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} caratteri utilizzati",
+    "product_custom_property_text_required": "Inserisci del testo, non solo spazi.",
     "terms_and_policies": "Termini e informative",
     "pagination": {
       "nav_label": "Impaginazione",

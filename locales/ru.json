@@ -158,6 +158,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Налоги, скидки и <a href=\"{{ link }}\">стоимость доставки</a> рассчитываются при оформлении заказа.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Налоги, скидки и стоимость доставки рассчитываются при оформлении заказа.",
     "checkout": "Оформить заказ",
+    "cart_map_details_required": "Удалите незавершённую карту и добавьте её снова с названием и местом.",
     "cart_title": "Корзина",
     "price": "Цена",
     "price_regular": "Обычная цена",
@@ -264,6 +265,7 @@
     "recipient_form_fields_hidden": "Поля формы получателя теперь скрыты",
     "recipient_form_error": "При отправке формы возникла ошибка",
     "product_custom_property_character_count": "Использовано символов: {{ used_chars }}/{{ max_chars }}",
+    "product_custom_property_text_required": "Введите текст, а не только пробелы.",
     "terms_and_policies": "Условия и политики",
     "pagination": {
       "nav_label": "Постраничная навигация",

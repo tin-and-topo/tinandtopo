@@ -156,6 +156,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Impuestos, descuentos y <a href=\"{{ link }}\">envío</a> calculados en la página de pago.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Impuestos, descuentos y envío calculados en la página de pago.",
     "checkout": "Pagar",
+    "cart_map_details_required": "Quita el mapa incompleto y vuelve a añadirlo con un título y un lugar.",
     "cart_title": "Carrito",
     "price": "Precio",
     "price_regular": "Precio habitual",
@@ -259,6 +260,7 @@
     "recipient_form_fields_hidden": "Los campos de destinatario en el formulario ya no son visibles",
     "recipient_form_error": "Hubo un error al enviar el formulario",
     "product_custom_property_character_count": "{{ used_chars }} de {{ max_chars }} caracteres utilizados",
+    "product_custom_property_text_required": "Escribe texto, no solo espacios.",
     "terms_and_policies": "Términos y políticas",
     "pagination": {
       "nav_label": "Paginación",

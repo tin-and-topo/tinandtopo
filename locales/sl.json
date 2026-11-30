@@ -158,6 +158,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Davki, popusti in <a href=\"{{ link }}\">strošek dostave</a> se obračunajo ob zaključku nakupa.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Davki, popusti in strošek dostave se obračunajo ob zaključku nakupa.",
     "checkout": "Zaključi nakup",
+    "cart_map_details_required": "Odstranite nepopoln zemljevid in ga znova dodajte z naslovom in krajem.",
     "cart_title": "Košarica",
     "price": "Cena",
     "price_regular": "Redna cena",
@@ -264,6 +265,7 @@
     "recipient_form_fields_hidden": "Polja obrazca prejemnika so zdaj skrita",
     "recipient_form_error": "Pri pošiljanju obrazca je prišlo do napake",
     "product_custom_property_character_count": "Uporabljeno št. znakov: {{ used_chars }}/{{ max_chars }}",
+    "product_custom_property_text_required": "Vnesite besedilo, ne samo presledkov.",
     "terms_and_policies": "Pogoji in pravilniki",
     "pagination": {
       "nav_label": "Oštevilčenje strani",

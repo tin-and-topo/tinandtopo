@@ -154,6 +154,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "结账时计算税费、折扣和<a href=\"{{ link }}\">运费</a>。",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "结账时计算税费、折扣和运费。",
     "checkout": "结账",
+    "cart_map_details_required": "请移除信息不完整的地图，并在填写标题和地点后重新添加。",
     "cart_title": "购物车",
     "price": "价格",
     "price_regular": "常规价格",
@@ -254,6 +255,7 @@
     "recipient_form_fields_hidden": "收件人表单字段现已隐藏",
     "recipient_form_error": "提交表单时出现错误",
     "product_custom_property_character_count": "已输入 {{ used_chars }} 个字符，最多 {{ max_chars }} 个",
+    "product_custom_property_text_required": "请输入文字，不能只有空格。",
     "terms_and_policies": "条款和政策",
     "pagination": {
       "nav_label": "分页",

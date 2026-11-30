@@ -158,6 +158,7 @@
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Obliczenie podatków, rabatów i <a href=\"{{ link }}\">wysyłki</a> przy realizacji zakupu.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Obliczenie podatków, rabatów i wysyłki przy realizacji zakupu.",
     "checkout": "Zrealizuj zakup",
+    "cart_map_details_required": "Usuń niekompletną mapę i dodaj ją ponownie z tytułem i miejscem.",
     "cart_title": "Koszyk",
     "price": "Cena",
     "price_regular": "Cena regularna",
@@ -264,6 +265,7 @@
     "recipient_form_fields_hidden": "Pola formularza odbiorcy są teraz ukryte",
     "recipient_form_error": "Wystąpił błąd podczas przesyłania formularza",
     "product_custom_property_character_count": "Użyte znaki: {{ used_chars }}/{{ max_chars }}",
+    "product_custom_property_text_required": "Wpisz tekst, a nie same spacje.",
     "terms_and_policies": "Warunki i polityki",
     "pagination": {
       "nav_label": "Paginacja",
