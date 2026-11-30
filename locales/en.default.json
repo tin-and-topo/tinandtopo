@@ -176,7 +176,7 @@
     "cart_subtotal": "Subtotal",
     "cart_total": "Cart total",
     "checkout": "Check out",
-    "cart_map_details_required": "Add a map title and a place for each custom map before checkout.",
+    "cart_map_details_required": "Remove the incomplete map and add it again with a title and a place.",
     "collection_placeholder": "Collection title",
     "discount_code": "Discount code",
     "shipping_discount_error": "Shipping discounts are shown at checkout after adding an address",

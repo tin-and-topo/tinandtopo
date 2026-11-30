@@ -253,7 +253,7 @@
         <bdi>{{ total_price }}</bdi>
       </text-component>
     </span>
-    {% if settings.show_installments %}
+    {% if settings.show_installments and map_checkout_blocked == false %}
       <span class="cart-totals__item cart-totals__installments">
         {% form 'cart', cart %}
           {{ form | payment_terms }}
@@ -268,9 +268,24 @@
 
 <div class="cart__ctas">
   {% if map_checkout_blocked %}
-    <p class="cart-map-required" role="status">
-      {{ 'content.cart_map_details_required' | t }}
-    </p>
+    <div class="cart-map-required" role="status">
+      <p>{{ 'content.cart_map_details_required' | t }}</p>
+      <ul>
+        {%- for item in cart.items -%}
+          {%- if item.product.template_suffix == 'map' -%}
+            {%- liquid
+              assign map_title = item.properties['Map title']
+              assign map_place = item.properties['Place']
+            -%}
+            {%- if map_title == blank or map_place == blank -%}
+              <li>
+                <a href="{{ item.url }}">{{ item.product.title | escape }}</a>
+              </li>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
   {% endif %}
   <button
     type="submit"
@@ -303,6 +318,19 @@
   .cart-map-required {
     margin: 0;
     color: var(--color-foreground);
+  }
+
+  .cart-map-required p,
+  .cart-map-required ul {
+    margin: 0;
+  }
+
+  .cart-map-required ul {
+    padding-inline-start: 1.25rem;
+  }
+
+  .cart-map-required a {
+    color: inherit;
   }
 
   .cart-actions {
