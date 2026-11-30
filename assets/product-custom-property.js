@@ -21,18 +21,10 @@ class ProductCustomProperty extends Component {
     if (!input?.required) return;
 
     this.#blankCheck = new AbortController();
-    const { signal } = this.#blankCheck;
-    const bind = () => {
-      if (!input.form) return false;
-      input.form.addEventListener('submit', (event) => this.#rejectBlankRequired(event), { signal });
-      return true;
-    };
-
-    if (!bind()) {
-      requestAnimationFrame(() => {
-        if (this.isConnected) bind();
-      });
-    }
+    window.addEventListener('submit', (event) => this.#rejectBlankRequired(event), {
+      capture: true,
+      signal: this.#blankCheck.signal,
+    });
   }
 
   disconnectedCallback() {
@@ -51,23 +43,30 @@ class ProductCustomProperty extends Component {
    */
   #rejectBlankRequired(event) {
     const input = this.refs.textInput;
-    if (!input) return;
+    if (!input || event.target !== input.form) return;
 
     const text = input.value.trim();
     if (text) {
-      input.value = text;
+      if (input.value !== text) {
+        input.value = text;
+        this.#updateCharacterCount();
+      }
       input.setCustomValidity('');
       return;
     }
 
+    const alreadyStopped = event.defaultPrevented;
     input.value = '';
+    this.#updateCharacterCount();
     input.setCustomValidity(input.dataset.requiredMessage || 'Enter text, not only spaces.');
-    input.reportValidity();
     event.preventDefault();
+    event.stopPropagation();
+    if (!alreadyStopped) input.reportValidity();
   }
 
   #updateCharacterCount() {
     const { characterCount, textInput } = this.refs;
+    if (!characterCount || !textInput) return;
     const currentLength = textInput.value.length;
     const maxLength = textInput.maxLength;
 
