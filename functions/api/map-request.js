@@ -167,14 +167,14 @@ export async function onRequestPost(context) {
   } catch (error) {
     const message = 'The request could not be read.';
     return wantsJson(request)
-      ? json({ ok: false, error: message, fallback: 'mailto' }, 400)
+      ? json({ ok: false, error: message }, 400)
       : html(fallbackPage(readFields({}), message), 400);
   }
 
   const error = validate(fields);
   if (error) {
     return wantsJson(request)
-      ? json({ ok: false, error: error, fallback: 'mailto' }, 400)
+      ? json({ ok: false, error: error }, 400)
       : html(fallbackPage(fields, error), 400);
   }
 

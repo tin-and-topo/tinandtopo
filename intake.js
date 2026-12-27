@@ -125,12 +125,12 @@
         form.reset();
         return;
       }
-      if (result.data && result.data.fallback === 'mailto') {
-        openMailtoFallback(result.data.error || 'The request could not be delivered from this page.');
+      if (result.status === 400) {
+        showStatus((result.data && result.data.error) || 'Check the form and try again.');
         return;
       }
-      if (result.status === 400 && result.data && result.data.error) {
-        openMailtoFallback(result.data.error);
+      if (result.data && result.data.fallback === 'mailto') {
+        openMailtoFallback(result.data.error || 'The request could not be delivered from this page.');
         return;
       }
       openMailtoFallback('The request could not be delivered from this page.');
