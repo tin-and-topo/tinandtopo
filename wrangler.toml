@@ -1,0 +1,5 @@
+# Cloudflare Pages project for the tin+topo studio site.
+# Shopify theme files stay in this repo and are not published by the studio build.
+name = "tinandtopo"
+compatibility_date = "2026-12-27"
+pages_build_output_dir = "dist"

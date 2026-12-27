@@ -1,15 +1,43 @@
 :root {
+  /* Favorites */
   --tt-ink: #241f1a;
   --tt-stone: #8a8178;
   --tt-clay: #a15c38;
   --tt-ochre: #c6a15a;
+
+  /* Mixed from the favorites */
   --tt-ash: #524b44;
   --tt-kiln: #69412a;
-  --tt-paper: #f3f0ea;
+  --tt-field: #856d40;
   --tt-parchment: #e2dcd4;
+  --tt-paper: #f3f0ea;
+
+  /* Maps */
+  --tt-thicket: #6a6554;
   --tt-creek: #5e6b6e;
+  --tt-loam: #966f58;
+
+  /* Color roles */
+  --tt-text: var(--tt-ink);
+  --tt-text-secondary: var(--tt-ash);
+  --tt-bg: var(--tt-paper);
+  --tt-surface: var(--tt-parchment);
+  --tt-border: var(--tt-stone);
+  --tt-accent: var(--tt-clay);
+  --tt-accent-fill: var(--tt-kiln);
+  --tt-on-accent: var(--tt-paper);
+  --tt-highlight: var(--tt-ochre);
+  --tt-on-highlight: var(--tt-ink);
+  --tt-map-vegetation: var(--tt-thicket);
+  --tt-map-water: var(--tt-creek);
+  --tt-map-ground: var(--tt-loam);
+
+  /* Type (official, IBM Plex, approved Nov 26, 2026) */
   --tt-font-display: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --tt-font-body: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --tt-font-label: "IBM Plex Sans Condensed", "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --tt-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
   --page: 72rem;
   color-scheme: light;
 }
@@ -20,10 +48,11 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--tt-paper);
-  color: var(--tt-ink);
+  background: var(--tt-bg);
+  color: var(--tt-text);
   font-family: var(--tt-font-body);
   font-size: 1.0625rem;
+  font-weight: 400;
   line-height: 1.5;
 }
 
@@ -127,13 +156,18 @@ a.nav-cta[aria-current="page"] {
 .kicker {
   margin: 0 0 0.75rem;
   color: var(--tt-ash);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-family: var(--tt-font-label);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-h1, h2, h3 { font-family: var(--tt-font-display); font-weight: 600; letter-spacing: -0.02em; }
+h1, h2, h3 {
+  font-family: var(--tt-font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
 
 h1 {
   margin: 0;
@@ -192,13 +226,22 @@ h3 { margin: 0; font-size: 1.35rem; line-height: 1.2; }
   font-weight: 600;
 }
 
+.hint,
 .order-form .hint {
   color: var(--tt-ash);
   font-weight: 400;
 }
 
+.rates .hint {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--tt-font-body);
+  font-size: 0.95rem;
+}
+
 .order-form input,
-.order-form textarea {
+.order-form textarea,
+.order-form select {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.6rem 0.75rem;
@@ -209,6 +252,46 @@ h3 { margin: 0; font-size: 1.35rem; line-height: 1.2; }
 }
 
 .order-form textarea { min-height: 6.5rem; resize: vertical; }
+
+.order-form .hp {
+  position: absolute;
+  inset-inline-start: -10000px;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+}
+
+.form-status {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  background: var(--tt-parchment);
+  color: var(--tt-ink);
+}
+
+.form-status[hidden] { display: none; }
+
+.brief-fallback {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.brief-fallback[hidden] { display: none; }
+
+.brief-fallback textarea,
+pre.brief-fallback {
+  min-height: 10rem;
+  font-family: var(--tt-font-mono);
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+pre.brief-fallback {
+  margin: 1rem 0 0;
+  padding: 0.75rem 0.9rem;
+  background: var(--tt-parchment);
+  color: var(--tt-ink);
+}
 
 .button:hover {
   color: var(--tt-ink);
@@ -246,8 +329,9 @@ h3 { margin: 0; font-size: 1.35rem; line-height: 1.2; }
 
 figcaption {
   margin-top: 0.5rem;
-  color: var(--tt-ash);
-  font-size: 0.9rem;
+  color: var(--tt-thicket);
+  font-family: var(--tt-font-label);
+  font-size: 0.95rem;
 }
 
 .section { margin-top: 3.5rem; }
@@ -281,9 +365,9 @@ figcaption {
 
 .plates .num {
   color: var(--tt-ink);
-  font-family: var(--tt-font-display);
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-family: var(--tt-font-mono);
+  font-size: 1.1rem;
+  font-weight: 500;
 }
 
 .plates strong { display: block; }
@@ -343,9 +427,61 @@ figcaption {
   counter-increment: step;
   content: counter(step, decimal-leading-zero);
   color: var(--tt-ink);
-  font-family: var(--tt-font-display);
-  font-size: 1.25rem;
+  font-family: var(--tt-font-mono);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.rates {
+  width: 100%;
+  margin: 1.25rem 0 0;
+  border-collapse: collapse;
+}
+
+.rates th,
+.rates td {
+  padding: 0.75rem 0.6rem;
+  border-top: 1px solid var(--tt-parchment);
+  text-align: start;
+  vertical-align: top;
+}
+
+.rates th {
+  color: var(--tt-ink);
   font-weight: 600;
+}
+
+.rates td { color: var(--tt-ash); }
+
+.rates .price {
+  color: var(--tt-ink);
+  font-family: var(--tt-font-mono);
+  font-size: 0.95rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.rates tr:last-child th,
+.rates tr:last-child td { border-bottom: 1px solid var(--tt-parchment); }
+
+.terms {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.terms li {
+  padding-block: 0.55rem;
+  border-top: 1px solid var(--tt-parchment);
+  color: var(--tt-ash);
+}
+
+.terms li:last-child { border-bottom: 1px solid var(--tt-parchment); }
+
+.terms strong {
+  color: var(--tt-ink);
+  font-family: var(--tt-font-mono);
+  font-weight: 500;
 }
 
 .note {
@@ -373,6 +509,22 @@ figcaption {
 }
 
 .site-footer a { color: inherit; }
+
+@media (max-width: 640px) {
+  .rates,
+  .rates thead,
+  .rates tbody,
+  .rates th,
+  .rates td,
+  .rates tr { display: block; }
+
+  .rates thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  .rates tr { padding-block: 0.85rem; border-top: 1px solid var(--tt-parchment); }
+
+  .rates th,
+  .rates td { padding: 0.15rem 0; border: 0; }
+}
 
 @media (min-width: 800px) {
   .hero { grid-template-columns: minmax(0, 1.05fr) minmax(16rem, 0.85fr); }
