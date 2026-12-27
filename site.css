@@ -255,10 +255,10 @@ h3 { margin: 0; font-size: 1.35rem; line-height: 1.2; }
 
 .order-form .hp {
   position: absolute;
+  inset-inline-start: -10000px;
   inline-size: 1px;
   block-size: 1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
 }
 
 .form-status {
@@ -277,10 +277,20 @@ h3 { margin: 0; font-size: 1.35rem; line-height: 1.2; }
 
 .brief-fallback[hidden] { display: none; }
 
-.brief-fallback textarea {
+.brief-fallback textarea,
+pre.brief-fallback {
   min-height: 10rem;
   font-family: var(--tt-font-mono);
   font-size: 0.9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+pre.brief-fallback {
+  margin: 1rem 0 0;
+  padding: 0.75rem 0.9rem;
+  background: var(--tt-parchment);
+  color: var(--tt-ink);
 }
 
 .button:hover {
@@ -447,7 +457,8 @@ figcaption {
   color: var(--tt-ink);
   font-family: var(--tt-font-mono);
   font-size: 0.95rem;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .rates tr:last-child th,
@@ -513,8 +524,6 @@ figcaption {
 
   .rates th,
   .rates td { padding: 0.15rem 0; border: 0; }
-
-  .rates .price { white-space: normal; }
 }
 
 @media (min-width: 800px) {

@@ -73,6 +73,11 @@
     if (briefWrap) briefWrap.hidden = false;
   }
 
+  function hideBriefFallback() {
+    if (briefField) briefField.value = '';
+    if (briefWrap) briefWrap.hidden = true;
+  }
+
   function openMailtoFallback(reason) {
     showBriefFallback();
     showStatus(reason + ' A draft should open in your email app. You can also copy the brief and send it to colin@tinandtopo.com.');
@@ -95,7 +100,7 @@
       area: trimmed('area'),
       timeline: trimmed('timeline'),
       notes: trimmed('notes'),
-      company: trimmed('company')
+      hp_leave_blank: trimmed('hp_leave_blank')
     };
 
     if (submitButton) submitButton.disabled = true;
@@ -116,15 +121,16 @@
     }).then(function (result) {
       if (result.ok && result.data && result.data.delivered) {
         showStatus('Request sent. This is a request, not a charge. Payment happens after the map is confirmed.');
+        hideBriefFallback();
         form.reset();
         return;
       }
       if (result.data && result.data.fallback === 'mailto') {
-        openMailtoFallback('The studio inbox is not connected on this host yet.');
+        openMailtoFallback(result.data.error || 'The request could not be delivered from this page.');
         return;
       }
       if (result.status === 400 && result.data && result.data.error) {
-        showStatus(result.data.error);
+        openMailtoFallback(result.data.error);
         return;
       }
       openMailtoFallback('The request could not be delivered from this page.');

@@ -44,12 +44,12 @@ function readFields(source) {
     area: trimValue(source.area),
     timeline: trimValue(source.timeline),
     notes: trimValue(source.notes),
-    company: trimValue(source.company)
+    hp_leave_blank: trimValue(source.hp_leave_blank)
   };
 }
 
 function validate(fields) {
-  if (fields.company) return 'Unable to accept this request.';
+  if (fields.hp_leave_blank) return 'Unable to accept this request.';
   for (const key of REQUIRED) {
     if (!fields[key]) {
       if (key === 'map_title') return 'A map request needs a map title.';
@@ -166,13 +166,15 @@ export async function onRequestPost(context) {
     fields = await parseBody(request);
   } catch (error) {
     const message = 'The request could not be read.';
-    return wantsJson(request) ? json({ ok: false, error: message, fallback: 'mailto' }, 400) : html(fallbackPage(readFields({}), message), 400);
+    return wantsJson(request)
+      ? json({ ok: false, error: message, fallback: 'mailto' }, 400)
+      : html(fallbackPage(readFields({}), message), 400);
   }
 
   const error = validate(fields);
   if (error) {
     return wantsJson(request)
-      ? json({ ok: false, error: error }, 400)
+      ? json({ ok: false, error: error, fallback: 'mailto' }, 400)
       : html(fallbackPage(fields, error), 400);
   }
 
