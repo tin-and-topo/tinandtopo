@@ -1,0 +1,45 @@
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/services/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/services/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/contact/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/contact/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/work/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/work/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/404.html
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex, follow
+
+/site.css
+  Cache-Control: public, max-age=3600
+
+/intake.js
+  Cache-Control: public, max-age=3600
+
+/media/*
+  Cache-Control: public, max-age=86400
+
+/assets/*
+  Cache-Control: public, max-age=86400

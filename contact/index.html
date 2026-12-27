@@ -4,23 +4,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Contact · tin+topo</title>
-    <meta name="description" content="Start a map with tin+topo. Write to colin@tinandtopo.com with the place, the audience, and whether you need print or a screen.">
+    <meta name="description" content="Start a map with tin+topo. Send a project request, or write to colin@tinandtopo.com with the place, the audience, and whether you need print or a screen.">
     <link rel="canonical" href="https://tinandtopo.com/contact/">
     <meta name="theme-color" content="#A15C38">
-    <link rel="icon" href="/assets/tt_favicon/favicon.ico" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="/assets/tt_favicon/tin-topo_v2_convex_favicon_primary_transparent.svg">
-    <link rel="apple-touch-icon" href="/assets/tt_favicon/tin-topo_v2_convex_favicon_primary_light-bg_180px.png">
+    <link rel="icon" href="/assets/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="/assets/tin-topo_v2_convex_favicon_primary_transparent.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/tin-topo_v2_convex_favicon_primary_transparent_32px.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/tin-topo_v2_convex_favicon_primary_transparent_16px.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/tin-topo_v2_convex_favicon_primary_light-bg_180px.png">
     <link rel="manifest" href="/assets/tt_favicon/site.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/site.css">
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
     <header class="site-header">
       <a class="wordmark" href="/">
-        <img class="mark" src="/assets/tt_favicon/tin-topo_v2_convex_favicon_primary_transparent.svg" width="32" height="32" alt="">
+        <img class="mark" src="/assets/tin-topo_v2_convex_favicon_primary_transparent.svg" width="32" height="32" alt="">
         <img class="name" src="/media/wordmark.png" width="170" height="28" alt="tin+topo">
       </a>
       <nav class="site-nav" aria-label="Primary">
@@ -36,7 +38,7 @@
     <main id="content" class="page">
       <p class="kicker">Contact</p>
       <h1>Start a map.</h1>
-      <p class="lede">Write to <a href="mailto:colin@tinandtopo.com">colin@tinandtopo.com</a>. The studio is in Chattanooga.</p>
+      <p class="lede">Send a project request, or write to <a href="mailto:colin@tinandtopo.com">colin@tinandtopo.com</a>. The studio is in Chattanooga.</p>
 
       <section class="section prose" aria-labelledby="include-title">
         <h2 id="include-title">What to include</h2>
@@ -46,65 +48,67 @@
           <li>Print, a screen, or both.</li>
           <li>The date you need it.</li>
         </ul>
-        <form class="order-form" id="map-request" method="post" action="/contact/#map-request">
-          <p>Payment happens after we confirm the map, not on this page. Sending opens a draft in your email app with these fields filled in. This is a request, not a purchase.</p>
+        <form class="order-form" id="map-request" method="post" action="/api/map-request">
+          <p>Payment happens after we confirm the map, not on this page. This is a request, not a purchase. If the studio inbox is not connected yet, the form falls back to email and a copyable brief.</p>
+          <label class="hp" aria-hidden="true">
+            <span>Company</span>
+            <input name="company" type="text" tabindex="-1" autocomplete="off">
+          </label>
           <label>
             <span>Name</span>
-            <input name="Name" type="text" autocomplete="name" required>
+            <input name="name" type="text" autocomplete="name" required>
           </label>
           <label>
             <span>Email</span>
-            <input name="Email" type="email" autocomplete="email" required>
+            <input name="email" type="email" autocomplete="email" required>
+          </label>
+          <label>
+            <span>Map or service type</span>
+            <select name="service_type" required>
+              <option value="">Choose one</option>
+              <option>Trail map</option>
+              <option>Venue map</option>
+              <option>Campus map</option>
+              <option>Service-area map</option>
+              <option>Tourism brochure map</option>
+              <option>Real estate brochure map</option>
+              <option>Contour / topo art print</option>
+              <option>Website map embed</option>
+              <option>Other / not sure</option>
+            </select>
           </label>
           <label>
             <span>Map title</span>
-            <input name="Map title" type="text" required>
+            <input name="map_title" type="text" required>
           </label>
           <label>
-            <span>Place</span>
-            <textarea name="Place" required></textarea>
+            <span>Project area / scope</span>
+            <textarea name="area" required></textarea>
+          </label>
+          <label>
+            <span>Target timeline</span>
+            <input name="timeline" type="text" required>
           </label>
           <label>
             <span>Notes <span class="hint">(optional)</span></span>
-            <textarea name="Notes"></textarea>
+            <textarea name="notes"></textarea>
           </label>
-          <button class="button button-primary" type="submit" disabled>Email the request</button>
+          <div class="actions">
+            <button class="button button-primary" type="submit">Send the request</button>
+            <button class="button" type="button" id="copy-brief">Copy brief</button>
+          </div>
         </form>
+        <p class="form-status" id="form-status" role="status" hidden></p>
+        <div class="brief-fallback" id="brief-fallback" hidden>
+          <label>
+            <span>Brief</span>
+            <textarea id="brief-text" readonly></textarea>
+          </label>
+        </div>
         <noscript>
-          <p>Email <a href="mailto:colin@tinandtopo.com?subject=A%20map%20for%20tin%2Btopo">colin@tinandtopo.com</a> with a map title and the place.</p>
+          <p>Email <a href="mailto:colin@tinandtopo.com?subject=A%20map%20for%20tin%2Btopo">colin@tinandtopo.com</a> with a map title and the place. A no-script submit posts the form and does not put your name or email in the address bar.</p>
         </noscript>
-        <script>
-          function mapRequestDraft(form) {
-            var data = new FormData(form);
-            var title = String(data.get('Map title') || '').trim();
-            var place = String(data.get('Place') || '').trim();
-            form.querySelector('[name="Map title"]').setCustomValidity(title ? '' : 'Add a map title.');
-            form.querySelector('[name="Place"]').setCustomValidity(place ? '' : 'Add the place.');
-            if (!form.reportValidity()) return '';
-            var lines = [];
-            data.forEach(function (value, name) {
-              var text = String(value).trim();
-              if (text) lines.push(name + ': ' + text);
-            });
-            return 'mailto:colin@tinandtopo.com?subject='
-              + encodeURIComponent('A map for tin+topo')
-              + '&body='
-              + encodeURIComponent(lines.join('\r\n'));
-          }
-
-          var mapRequest = document.getElementById('map-request');
-          mapRequest.querySelector('button').disabled = false;
-
-          mapRequest.addEventListener('input', function (event) {
-            if (event.target && event.target.setCustomValidity) event.target.setCustomValidity('');
-          });
-
-          mapRequest.addEventListener('submit', function (event) {
-            event.preventDefault();
-            var href = mapRequestDraft(event.currentTarget);
-            if (href) window.location.href = href;
-          });
-        </script>
+        <script src="/intake.js" defer></script>
       </section>
     </main>
 
