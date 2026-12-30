@@ -1,0 +1,23 @@
+{
+  "name": "tin+topo studio",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:26-bookworm",
+  "postCreateCommand": "bash scripts/setup.sh",
+  "postStartCommand": "bash scripts/preview.sh --background",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "Studio preview",
+      "onAutoForward": "openPreview",
+      "requireLocalPort": false
+    }
+  },
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["README.md"]
+    },
+    "vscode": {
+      "extensions": []
+    }
+  },
+  "remoteUser": "node"
+}

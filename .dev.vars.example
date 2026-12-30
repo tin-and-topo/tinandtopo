@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local Wrangler only. Never commit real values.
+# These names are Cloudflare Pages environment variables for the contact form.
+# The studio build does not read them.
+CF_ACCOUNT_ID=
+CONTACT_FROM_EMAIL=
+CF_EMAIL_TOKEN=

@@ -1,0 +1,11 @@
+{
+  "baseInstall": "cd /tmp && if [ -f /agent/repos/tinandtopo/scripts/setup.sh ]; then bash /agent/repos/tinandtopo/scripts/setup.sh; elif [ -f scripts/setup.sh ]; then bash scripts/setup.sh; else echo 'scripts/setup.sh not found' >&2; exit 1; fi",
+  "install": "if [ -f scripts/setup.sh ]; then bash scripts/setup.sh; elif [ -f /agent/repos/tinandtopo/scripts/setup.sh ]; then bash /agent/repos/tinandtopo/scripts/setup.sh; else echo 'scripts/setup.sh not found' >&2; exit 1; fi",
+  "start": "if [ -f scripts/preview.sh ]; then bash scripts/preview.sh; elif [ -f /agent/repos/tinandtopo/scripts/preview.sh ]; then cd /agent/repos/tinandtopo && bash scripts/preview.sh; else echo 'scripts/preview.sh not found' >&2; exit 1; fi",
+  "ports": [
+    {
+      "name": "studio-preview",
+      "port": 8080
+    }
+  ]
+}
