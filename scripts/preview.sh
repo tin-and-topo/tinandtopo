@@ -28,6 +28,7 @@ is_node_process() {
   local pid="$1"
   local exe base
   exe="$(readlink "/proc/$pid/exe" 2>/dev/null || true)"
+  exe="${exe% (deleted)}"
   base="$(basename "${exe:-}")"
   [[ "$base" == "node" || "$base" == "nodejs" ]]
 }
@@ -146,7 +147,8 @@ wait_for_preview() {
     if is_our_preview "$pid" && preview_healthy "$pid"; then
       return 0
     fi
-    if ! is_our_preview "$pid"; then
+    # The child can still be nohup before it execs node, so a live pid is not a failure yet.
+    if ! kill -0 "$pid" >/dev/null 2>&1; then
       echo "Studio preview failed to start. See ${LOG_FILE}" >&2
       if [[ -f "$LOG_FILE" ]]; then
         cat "$LOG_FILE" >&2
