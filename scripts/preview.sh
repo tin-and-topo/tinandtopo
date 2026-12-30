@@ -17,28 +17,70 @@ if [[ -x "$HOME/.local/node-v${REQUIRED}/bin/node" ]]; then
   export PATH="$HOME/.local/node-v${REQUIRED}/bin:$HOME/.local/bin:$PATH"
 fi
 
-node "$ROOT/scripts/build-studio-site.mjs"
-
-already_running() {
+preview_pid() {
   if [[ -f "$PID_FILE" ]]; then
-    local pid
-    pid="$(cat "$PID_FILE")"
-    if [[ -n "$pid" ]] && kill -0 "$pid" >/dev/null 2>&1; then
+    tr -d '[:space:]' < "$PID_FILE"
+  fi
+}
+
+is_our_preview() {
+  local pid="$1"
+  [[ -n "$pid" ]] || return 1
+  kill -0 "$pid" >/dev/null 2>&1 || return 1
+  if [[ -r "/proc/$pid/cmdline" ]]; then
+    tr '\0' ' ' < "/proc/$pid/cmdline" | grep -q 'preview-server.mjs' || return 1
+  fi
+  return 0
+}
+
+preview_healthy() {
+  curl -fsSI --max-time 2 "http://127.0.0.1:${PORT}/" | grep -qi '^X-Studio-Preview: tinandtopo'
+}
+
+stop_our_preview() {
+  local pid
+  pid="$(preview_pid)"
+  if is_our_preview "$pid"; then
+    kill "$pid" >/dev/null 2>&1 || true
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
+      if ! kill -0 "$pid" >/dev/null 2>&1; then
+        break
+      fi
+      sleep 0.1
+    done
+  fi
+  rm -f "$PID_FILE"
+}
+
+wait_for_preview() {
+  local pid="$1"
+  for _ in $(seq 1 80); do
+    if is_our_preview "$pid" && preview_healthy; then
       return 0
     fi
-  fi
+    if ! is_our_preview "$pid"; then
+      echo "Studio preview failed to start. See ${LOG_FILE}" >&2
+      if [[ -f "$LOG_FILE" ]]; then
+        cat "$LOG_FILE" >&2
+      fi
+      return 1
+    fi
+    sleep 0.25
+  done
+  echo "Studio preview did not become ready on port ${PORT}" >&2
   return 1
 }
 
 if [[ "${1:-}" == "--background" ]]; then
-  if already_running; then
-    echo "Studio preview already running on port ${PORT}"
-    exit 0
-  fi
+  stop_our_preview
+  node "$ROOT/scripts/build-studio-site.mjs"
   HOST="$HOST" PORT="$PORT" nohup node "$ROOT/scripts/preview-server.mjs" >"$LOG_FILE" 2>&1 &
-  echo $! >"$PID_FILE"
+  pid=$!
+  echo "$pid" >"$PID_FILE"
+  wait_for_preview "$pid"
   echo "Studio preview: http://127.0.0.1:${PORT}/"
   exit 0
 fi
 
+node "$ROOT/scripts/build-studio-site.mjs"
 exec env HOST="$HOST" PORT="$PORT" node "$ROOT/scripts/preview-server.mjs"

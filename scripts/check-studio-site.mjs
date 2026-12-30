@@ -93,7 +93,14 @@ function isExternal(url) {
   return /^(https?:)?\/\//i.test(url);
 }
 
-function toInternalPath(url) {
+function pageBase(file) {
+  const rel = relative(distRoot, file).split(sep).join('/');
+  if (rel === 'index.html') return 'https://tinandtopo.com/';
+  if (rel.endsWith('/index.html')) return 'https://tinandtopo.com/' + rel.slice(0, -'index.html'.length);
+  return 'https://tinandtopo.com/' + rel;
+}
+
+function toInternalPath(url, base) {
   if (url.startsWith('mailto:') || url.startsWith('tel:') || url.startsWith('data:') || url.startsWith('javascript:')) {
     return { skip: true };
   }
@@ -101,7 +108,7 @@ function toInternalPath(url) {
 
   let parsed;
   try {
-    parsed = new URL(url, 'https://tinandtopo.com/');
+    parsed = new URL(url, base);
   } catch {
     return { invalid: true };
   }
@@ -113,10 +120,14 @@ function toInternalPath(url) {
     }
   }
 
-  return {
-    path: decodeURIComponent(parsed.pathname || '/'),
-    hash: parsed.hash ? decodeURIComponent(parsed.hash.slice(1)) : ''
-  };
+  try {
+    return {
+      path: decodeURIComponent(parsed.pathname || '/'),
+      hash: parsed.hash ? decodeURIComponent(parsed.hash.slice(1)) : ''
+    };
+  } catch {
+    return { invalid: true };
+  }
 }
 
 function resolveDistFile(urlPath) {
@@ -164,7 +175,7 @@ for (const file of pages) {
       fail(`${rel}: empty link`);
       continue;
     }
-    const target = toInternalPath(ref);
+    const target = toInternalPath(ref, pageBase(file));
     if (target.skip) continue;
     if (target.invalid) {
       fail(`${rel}: invalid link ${ref}`);
