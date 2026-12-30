@@ -1,0 +1,14 @@
+{
+  "name": "tinandtopo",
+  "private": true,
+  "description": "tin+topo studio site tooling. The Cloudflare Pages build stays `node scripts/build-studio-site.mjs`.",
+  "engines": {
+    "node": "26.15.1"
+  },
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "build": "bash scripts/with-node.sh node scripts/build-studio-site.mjs",
+    "check": "bash scripts/with-node.sh node scripts/check-studio-site.mjs",
+    "preview": "bash scripts/preview.sh"
+  }
+}

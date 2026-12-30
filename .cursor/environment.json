@@ -1,0 +1,11 @@
+{
+  "baseInstall": "cd /tmp && repo='' && for candidate in \"$OLDPWD\" /agent/repos/tinandtopo /workspace; do if [ -f \"$candidate/scripts/setup.sh\" ]; then repo=\"$candidate\"; break; fi; done && if [ -z \"$repo\" ]; then echo 'scripts/setup.sh not found' >&2; exit 1; fi && bash \"$repo/scripts/setup.sh\"",
+  "install": "repo='' && for candidate in . /agent/repos/tinandtopo /workspace; do if [ -f \"$candidate/scripts/setup.sh\" ]; then repo=\"$candidate\"; break; fi; done && if [ -z \"$repo\" ]; then echo 'scripts/setup.sh not found' >&2; exit 1; fi && bash \"$repo/scripts/setup.sh\"",
+  "start": "repo='' && for candidate in . /agent/repos/tinandtopo /workspace; do if [ -f \"$candidate/scripts/preview.sh\" ]; then repo=\"$candidate\"; break; fi; done && if [ -z \"$repo\" ]; then echo 'scripts/preview.sh not found' >&2; exit 1; fi && cd \"$repo\" && bash scripts/preview.sh",
+  "ports": [
+    {
+      "name": "studio-preview",
+      "port": 8080
+    }
+  ]
+}
