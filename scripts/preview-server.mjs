@@ -35,24 +35,24 @@ function safePath(urlPath) {
   return absolute;
 }
 
-function send(res, status, filePath) {
-  const type = types[extname(filePath)] || 'application/octet-stream';
-  res.writeHead(status, {
+function previewHeaders(type) {
+  return {
     'Content-Type': type,
     'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff',
-    'X-Studio-Preview': 'tinandtopo'
-  });
+    'X-Studio-Preview': 'tinandtopo',
+    'X-Studio-Preview-Pid': String(process.pid)
+  };
+}
+
+function send(res, status, filePath) {
+  const type = types[extname(filePath)] || 'application/octet-stream';
+  res.writeHead(status, previewHeaders(type));
   createReadStream(filePath).pipe(res);
 }
 
 function sendText(res, status, body) {
-  res.writeHead(status, {
-    'Content-Type': 'text/plain; charset=utf-8',
-    'Cache-Control': 'no-store',
-    'X-Content-Type-Options': 'nosniff',
-    'X-Studio-Preview': 'tinandtopo'
-  });
+  res.writeHead(status, previewHeaders('text/plain; charset=utf-8'));
   res.end(body);
 }
 
@@ -87,12 +87,7 @@ const server = createServer((req, res) => {
 
     if (req.method === 'HEAD') {
       const type = types[extname(filePath)] || 'application/octet-stream';
-      res.writeHead(200, {
-        'Content-Type': type,
-        'Cache-Control': 'no-store',
-        'X-Content-Type-Options': 'nosniff',
-        'X-Studio-Preview': 'tinandtopo'
-      });
+      res.writeHead(200, previewHeaders(type));
       res.end();
       return;
     }

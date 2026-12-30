@@ -34,12 +34,15 @@ is_our_preview() {
 }
 
 preview_healthy() {
-  curl -fsSI --max-time 2 "http://127.0.0.1:${PORT}/" | grep -qi '^X-Studio-Preview: tinandtopo'
+  local pid="$1"
+  local headers
+  headers="$(curl -fsSI --max-time 2 "http://127.0.0.1:${PORT}/" | tr -d '\r' || true)"
+  printf '%s\n' "$headers" | grep -qi '^X-Studio-Preview: tinandtopo$' || return 1
+  printf '%s\n' "$headers" | grep -qi "^X-Studio-Preview-Pid: ${pid}$"
 }
 
-stop_our_preview() {
-  local pid
-  pid="$(preview_pid)"
+stop_pid() {
+  local pid="$1"
   if is_our_preview "$pid"; then
     kill "$pid" >/dev/null 2>&1 || true
     for _ in 1 2 3 4 5 6 7 8 9 10; do
@@ -49,13 +52,27 @@ stop_our_preview() {
       sleep 0.1
     done
   fi
+}
+
+stop_our_preview() {
+  local pid
+  pid="$(preview_pid)"
+  stop_pid "$pid"
+  if [[ -d /proc ]]; then
+    for proc in /proc/[0-9]*; do
+      pid="${proc#/proc/}"
+      if is_our_preview "$pid"; then
+        stop_pid "$pid"
+      fi
+    done
+  fi
   rm -f "$PID_FILE"
 }
 
 wait_for_preview() {
   local pid="$1"
   for _ in $(seq 1 80); do
-    if is_our_preview "$pid" && preview_healthy; then
+    if is_our_preview "$pid" && preview_healthy "$pid"; then
       return 0
     fi
     if ! is_our_preview "$pid"; then
